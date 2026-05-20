@@ -14,6 +14,7 @@ import 'presentation/viewmodels/blackout_viewmodel.dart';
 import 'presentation/viewmodels/mixer_viewmodel.dart';
 import 'presentation/viewmodels/settings_viewmodel.dart';
 import 'ui/screens/main_screen.dart';
+import 'ui/theme/blackout_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -119,11 +120,7 @@ class _BlackoutAppState extends State<BlackoutApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: const [Locale('ko'), Locale('en')],
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0A0A0A),
-        colorScheme: const ColorScheme.dark(surface: Color(0xFF0A0A0A)),
-      ),
+      theme: BlackoutTheme.dark(),
       home: _ready
           ? MainScreen(
               mixer: _mixer,

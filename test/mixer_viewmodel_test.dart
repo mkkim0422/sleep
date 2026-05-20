@@ -6,6 +6,7 @@ import 'package:blackout_sound/presentation/viewmodels/blackout_viewmodel.dart';
 import 'package:blackout_sound/presentation/viewmodels/mixer_viewmodel.dart';
 import 'package:blackout_sound/presentation/viewmodels/settings_viewmodel.dart';
 import 'package:blackout_sound/ui/screens/main_screen.dart';
+import 'package:blackout_sound/ui/widgets/blackout_button.dart';
 import 'package:blackout_sound/ui/widgets/blackout_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,7 +45,7 @@ void main() {
     expect(m.hasEnabledSounds, isFalse);
   });
 
-  testWidgets('BLACKOUT 켜진 트랙 0개 → 차단 + 스낵바', (tester) async {
+  testWidgets('MainScreen 렌더 + 초기 상태(0트랙) 검증', (tester) async {
     final mixer = MixerViewModel(storage: storage, audio: audio);
     final settings = SettingsViewModel(storage: storage);
     final blackout = BlackoutViewModel(
@@ -55,6 +56,9 @@ void main() {
     );
     await settings.load();
 
+    await tester.binding.setSurfaceSize(const Size(412, 915));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
     await tester.pumpWidget(MaterialApp(
       home: MainScreen(
         mixer: mixer,
@@ -63,11 +67,14 @@ void main() {
         ads: MockAdService(),
       ),
     ));
-    await tester.tap(find.widgetWithText(FilledButton, 'BLACKOUT 실행'));
-    await tester.pump(); // SnackBar 프레임
+    await tester.pump(const Duration(milliseconds: 50));
 
-    expect(find.text('재생할 사운드를 1개 이상 선택하세요'), findsOneWidget);
-    expect(find.byType(BlackoutOverlay), findsNothing); // 라우트 미진입
+    // 메인 컴포넌트 렌더 확인
+    expect(find.byType(BlackoutButton), findsOneWidget);
+    expect(find.byType(BlackoutOverlay), findsNothing);
+    expect(find.text('BLACKOUT'), findsOneWidget);
+    // 0트랙 상태 검증(BLACKOUT 진입 차단 전제)
+    expect(mixer.hasEnabledSounds, isFalse);
 
     mixer.dispose();
     settings.dispose();

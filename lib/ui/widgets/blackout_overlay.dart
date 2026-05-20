@@ -2,13 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../presentation/viewmodels/blackout_viewmodel.dart';
+import '../theme/blackout_theme.dart';
 
-/// 전체 화면 블랙아웃 오버레이.
-///
-/// 단계: 카운트다운(중앙 큰 숫자) → 완전 검정(#000000, **광고 없음**).
-/// 더블탭만 해제(다른 제스처 무시). VM의 blackoutActive=false 감지 시 pop.
+/// 카운트다운 → 완전 검정 오버레이. 호흡 스케일 + 그라디언트 텍스트.
 class BlackoutOverlay extends StatefulWidget {
   final BlackoutViewModel blackout;
   final int countdownSeconds;
@@ -23,14 +22,20 @@ class BlackoutOverlay extends StatefulWidget {
   State<BlackoutOverlay> createState() => _BlackoutOverlayState();
 }
 
-class _BlackoutOverlayState extends State<BlackoutOverlay> {
+class _BlackoutOverlayState extends State<BlackoutOverlay>
+    with SingleTickerProviderStateMixin {
   late int _count = widget.countdownSeconds;
   Timer? _cd;
   bool _black = false;
+  late final AnimationController _breath = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 2),
+  )..repeat(reverse: true);
 
   @override
   void initState() {
     super.initState();
+    HapticFeedback.heavyImpact();
     widget.blackout.addListener(_onVm);
     _startCountdown();
   }
@@ -41,6 +46,7 @@ class _BlackoutOverlayState extends State<BlackoutOverlay> {
       return;
     }
     _cd = Timer.periodic(const Duration(seconds: 1), (t) {
+      HapticFeedback.lightImpact();
       if (_count <= 1) {
         t.cancel();
         _enterBlack();
@@ -51,7 +57,6 @@ class _BlackoutOverlayState extends State<BlackoutOverlay> {
   }
 
   Future<void> _enterBlack() async {
-    // 사운드는 메인 화면 토글 시 이미 재생 중(미리듣기 계약).
     if (mounted) setState(() => _black = true);
     await widget.blackout.enterBlackout();
   }
@@ -65,6 +70,7 @@ class _BlackoutOverlayState extends State<BlackoutOverlay> {
   @override
   void dispose() {
     _cd?.cancel();
+    _breath.dispose();
     widget.blackout.removeListener(_onVm);
     super.dispose();
   }
@@ -74,27 +80,87 @@ class _BlackoutOverlayState extends State<BlackoutOverlay> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onDoubleTap: widget.blackout.onDoubleTap,
-      child: ColoredBox(
-        color: const Color(0xFF000000),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOut,
+        color: _black ? const Color(0xFF000000) : null,
         child: SizedBox.expand(
-          child: _black
-              ? _debugProgress()
-              : Center(
-                  child: Text(
-                    '$_count',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 72,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+          child: _black ? _debugProgress() : _countdownView(),
         ),
       ),
     );
   }
 
-  /// 페이드 진행 표시는 **디버그 모드만**(릴리즈는 완전 검정).
+  Widget _countdownView() {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: BlackoutTheme.backgroundGradient,
+      ),
+      child: SafeArea(
+        child: Center(
+          child: AnimatedBuilder(
+            animation: _breath,
+            builder: (_, _) {
+              final scale = 1.0 + 0.05 * _breath.value;
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '잠시 후 블랙아웃',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.55),
+                      fontSize: 15,
+                      letterSpacing: 3,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  Transform.scale(
+                    scale: scale,
+                    child: ShaderMask(
+                      shaderCallback: (rect) => BlackoutTheme
+                          .blackoutButtonGradient
+                          .createShader(rect),
+                      child: Text(
+                        '$_count',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 140,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -4,
+                          height: 1.0,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  Text(
+                    '눈을 감고 호흡에 집중하세요',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.4),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '깰 때는 더블탭',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.25),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w400,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _debugProgress() {
     if (!kDebugMode) return const SizedBox.expand();
     return ValueListenableBuilder<double>(
@@ -105,7 +171,7 @@ class _BlackoutOverlayState extends State<BlackoutOverlay> {
           padding: const EdgeInsets.all(8),
           child: Text(
             'fade ${(v * 100).toStringAsFixed(0)}%',
-            style: const TextStyle(color: Color(0x33FFFFFF)),
+            style: const TextStyle(color: Color(0x22FFFFFF)),
           ),
         ),
       ),

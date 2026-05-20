@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-05-20",
+  "generated_at": "2026-05-21",
   "tracks": [
     {
       "id": "sleep_rain_tent",
@@ -223,59 +223,48 @@
       "downloaded_at": "2026-05-20"
     },
     {
-      "id": "sleep_temple",
-      "name_ko": "절 목탁",
-      "name_en": "Temple Mokugyo",
-      "source_platform": "Blackout Sound (derivative)",
-      "source_url": "",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg",
-      "author": "Synth mokugyo by Blackout Sound + bird ambience by Martin Thurnherr (Matutinho)",
-      "license": "CC BY-SA 4.0 (inherited from bird ambience)",
-      "downloaded_at": "2026-05-20"
-    },
-    {
       "id": "sleep_singing_bowl",
-      "name_ko": "싱잉볼 명상",
+      "name_ko": "명상 종",
       "name_en": "Singing Bowl",
-      "source_platform": "Synthesized (Blackout Sound)",
-      "source_url": "",
-      "source_page": "",
-      "author": "Blackout Sound (220/330/440Hz harmonics + LP noise bed)",
-      "license": "CC0 (procedural synthesis)",
-      "downloaded_at": "2026-05-20"
+      "source_platform": "Wikimedia Commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Small_tibetan_singing_bowl.ogg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Small_tibetan_singing_bowl.ogg",
+      "author": "Cassa342",
+      "license": "CC BY-SA 4.0",
+      "downloaded_at": "2026-05-21"
     },
     {
       "id": "sleep_heavy_rain",
       "name_ko": "폭우",
       "name_en": "Heavy Rain",
-      "source_platform": "Synthesized (Blackout Sound)",
-      "source_url": "",
-      "source_page": "",
-      "author": "Blackout Sound (LP noise bed + dense raindrop impulses 500/s)",
-      "license": "CC0 (procedural synthesis)",
-      "downloaded_at": "2026-05-20"
+      "source_platform": "Wikimedia Commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Heavy_rain_in_Glenshaw%2C_PA.ogg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Heavy_rain_in_Glenshaw,_PA.ogg",
+      "author": "Sage Ross",
+      "license": "CC BY-SA 3.0",
+      "downloaded_at": "2026-05-21"
     },
     {
       "id": "sleep_eaves_drip",
-      "name_ko": "처마 빗물",
-      "name_en": "Water Drops",
+      "name_ko": "기와 빗소리",
+      "name_en": "Rain on Tiles",
       "source_platform": "Wikimedia Commons",
-      "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Water_drops_dripping.ogg",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Water_drops_dripping.ogg",
-      "author": "ZooFari",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Regen_op_een_pannendak_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Regen_op_een_pannendak_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+      "author": "Beeld en Geluid (Netherlands Institute)",
       "license": "CC BY-SA 3.0",
-      "downloaded_at": "2026-05-20"
+      "downloaded_at": "2026-05-21"
     },
     {
       "id": "focus_keyboard",
-      "name_ko": "키보드 타자",
-      "name_en": "Keyboard Typing",
-      "source_platform": "Synthesized (Blackout Sound)",
-      "source_url": "",
-      "source_page": "",
-      "author": "Blackout Sound (noise+tone bursts 5/sec, pitch jitter)",
-      "license": "CC0 (procedural synthesis)",
-      "downloaded_at": "2026-05-20"
+      "name_ko": "타자기 소리",
+      "name_en": "Typewriter",
+      "source_platform": "Wikimedia Commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg",
+      "author": "Work With Sounds / Konrad Gutkowski",
+      "license": "CC BY 4.0",
+      "downloaded_at": "2026-05-21"
     },
     {
       "id": "focus_fountain",
@@ -297,17 +286,6 @@
       "source_page": "https://commons.wikimedia.org/wiki/File:Glasgow_Subway_2nd_generation_train.ogg",
       "author": "Pete",
       "license": "Public Domain Mark",
-      "downloaded_at": "2026-05-20"
-    },
-    {
-      "id": "life_spaceship",
-      "name_ko": "우주선 엔진",
-      "name_en": "Spaceship Hum",
-      "source_platform": "Synthesized (Blackout Sound)",
-      "source_url": "",
-      "source_page": "",
-      "author": "Blackout Sound (80/160/240Hz drone + slow AM)",
-      "license": "CC0 (procedural synthesis)",
       "downloaded_at": "2026-05-20"
     }
   ]

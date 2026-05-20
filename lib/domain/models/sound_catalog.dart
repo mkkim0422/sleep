@@ -43,14 +43,12 @@ class SoundCatalog {
         '야간 기차', 'Night Train', '🚂', 0.55),
     _s('sleep_mcsq_deep', SoundCategory.sleep,
         '꿀잠모드', 'Deep Sleep (Binaural)', '💤', 0.40),
-    _s('sleep_temple', SoundCategory.sleep,
-        '절 목탁', 'Temple Mokugyo', '🛕', 0.55),
     _s('sleep_singing_bowl', SoundCategory.sleep,
-        '싱잉볼 명상', 'Singing Bowl', '🔔', 0.45),
+        '명상 종', 'Meditation Bell', '🔔', 0.45),
     _s('sleep_heavy_rain', SoundCategory.sleep,
         '폭우', 'Heavy Rain', '🌧️', 0.55),
     _s('sleep_eaves_drip', SoundCategory.sleep,
-        '처마 빗물', 'Water Drops', '💧', 0.50),
+        '기와 빗소리', 'Rain on Tiles', '💧', 0.50),
     // Focus
     _s('focus_cafe_rain', SoundCategory.focus,
         '비 오는 날 카페', 'Café in Rain', '☕', 0.60),
@@ -67,7 +65,7 @@ class SoundCatalog {
     _s('focus_mcsq_beta', SoundCategory.focus,
         '집중력향상', 'Focus Boost (Binaural)', '🧠', 0.40),
     _s('focus_keyboard', SoundCategory.focus,
-        '키보드 타자', 'Keyboard Typing', '⌨️', 0.45),
+        '타자기 소리', 'Typewriter', '⌨️', 0.45),
     _s('focus_fountain', SoundCategory.focus,
         '물 흐르는 소리', 'Waterfall', '💦', 0.55),
     // Life
@@ -79,12 +77,12 @@ class SoundCatalog {
         '고양이 골골', 'Cat Purring', '🐱', 0.50),
     _s('life_shower', SoundCategory.life,
         '샤워 물소리', 'Shower', '🚿', 0.50),
-    _s('life_frogs', SoundCategory.life,
+    // 자연음 — 카테고리상 수면이지만 id는 life_* prefix 유지(영속화 호환).
+    _s('life_frogs', SoundCategory.sleep,
         '여름밤 개구리', 'Frog Chorus', '🐸', 0.55),
-    _s('life_subway', SoundCategory.life,
+    // 통근·작업 분위기 — id는 life_* 유지(영속화 호환), 카테고리만 집중으로.
+    _s('life_subway', SoundCategory.focus,
         '지하철 객차', 'Subway Train', '🚇', 0.50),
-    _s('life_spaceship', SoundCategory.life,
-        '우주선 엔진', 'Spaceship Hum', '🛸', 0.45),
   ];
 
   /// id로 단건 조회(없으면 null).
