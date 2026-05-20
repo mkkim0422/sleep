@@ -1,0 +1,3 @@
+/* iOS ATT 권한 안내 (한국어) */
+"NSUserTrackingUsageDescription" = "맞춤 광고 제공을 위해 활동 추적 권한을 사용합니다.";
+"CFBundleDisplayName" = "블랙아웃 사운드";

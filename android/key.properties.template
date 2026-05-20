@@ -1,0 +1,16 @@
+# === Android 릴리즈 서명 키 템플릿 (이 파일은 커밋됨) ===
+# 사용법: 이 파일을 같은 폴더에 key.properties 로 복사 후 값 입력.
+# key.properties / *.jks 는 .gitignore 등록 — 절대 커밋 금지.
+#
+#   cp android/key.properties.template android/key.properties
+#
+# 키스토어 생성(1회, 사용자 작업):
+#   keytool -genkey -v -keystore ~/blackout-release.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias blackout
+#
+# ⚠️ 키스토어 분실 시 동일 패키지의 스토어 업데이트가 영구 불가.
+#    안전한 곳(암호화 USB 등)에 반드시 백업.
+storePassword=
+keyPassword=
+keyAlias=blackout
+storeFile=/ABSOLUTE/PATH/TO/blackout-release.jks

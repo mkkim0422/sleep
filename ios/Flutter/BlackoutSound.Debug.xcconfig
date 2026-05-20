@@ -1,0 +1,3 @@
+// AdMob 디버그 빌드 — 구글 공식 테스트 ID (하드코딩 허용)
+// Flutter 기본 Debug.xcconfig가 이 파일을 #include 한다.
+ADMOB_APP_ID_IOS = ca-app-pub-3940256099942544~1458002511

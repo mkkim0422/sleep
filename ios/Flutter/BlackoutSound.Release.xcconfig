@@ -1,0 +1,8 @@
+// AdMob 릴리즈 빌드 — 실 ID는 커밋되지 않는 Secrets에서 로드.
+// '#include?' = 선택적 include (파일 없어도 빌드는 진행).
+#include? "BlackoutSound.Secrets.xcconfig"
+
+// Secrets가 없으면 ADMOB_APP_ID_IOS_RELEASE 미정의 → 아래 값이 빈 문자열이
+// 되어 Info.plist GADApplicationIdentifier가 비고 런타임에 AdMob이 crash.
+// 즉 릴리즈는 반드시 Secrets 생성이 강제된다(의도된 동작 — README 참조).
+ADMOB_APP_ID_IOS = $(ADMOB_APP_ID_IOS_RELEASE)

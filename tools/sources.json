@@ -1,0 +1,19 @@
+{
+  "_comment": "사용자가 14개 트랙을 직접 채워 주세요. 모든 필드 필수. source_url 은 검증된 직접 다운로드 URL(원본 파일). source_page 는 라이선스/크레딧 확인 가능한 페이지. apply_hpf=false 권장 트랙 예: 심장박동(엄마 품속), 우주선 엔진 등 저주파 캐릭터 보존 필요한 것. 빈 source_url 항목은 스크립트가 명시 에러로 거부합니다.",
+  "tracks": [
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": true},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": false},
+    {"id": "", "filename": "", "source_url": "", "license": "CC0", "author": "", "source_page": "", "apply_hpf": false}
+  ]
+}

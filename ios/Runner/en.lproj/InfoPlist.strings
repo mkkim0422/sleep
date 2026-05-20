@@ -1,0 +1,3 @@
+/* iOS ATT permission usage (English) */
+"NSUserTrackingUsageDescription" = "Your data will be used to deliver personalized ads.";
+"CFBundleDisplayName" = "Blackout Sound";
